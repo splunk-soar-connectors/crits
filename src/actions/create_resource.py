@@ -59,9 +59,7 @@ class CreateResourceParams(Params):
         description="File to add to resource", primary=True, cef_types=["vault id"]
     )
     source: str = Param(description="The Source of the resource")
-    confidence: str | None = Param(
-        description="Confidence", value_list=["low", "medium", "high"]
-    )
+    confidence: str | None = Param(description="Confidence", value_list=["low", "medium", "high"])
     post_data: str | None = Param(description="Post JSON Data")
 
 
@@ -78,9 +76,7 @@ def _get_vault_file(soar: SOARClient, vault_id: str) -> tuple[str, Any]:
         attachments = soar.vault.get_attachment(vault_id=vault_id)
         attachment = next(iter(attachments))
     except StopIteration as error:
-        raise ValueError(
-            "Vault file could not be found with supplied Vault ID"
-        ) from error
+        raise ValueError("Vault file could not be found with supplied Vault ID") from error
     except Exception as error:
         raise ValueError("Vault ID not valid") from error
     if not attachment.path:
@@ -100,9 +96,7 @@ def create_resource(
     except ValueError as error:
         raise ActionFailure(str(error)) from error
     try:
-        extra_data = (
-            parse_json_object(params.post_data, "post_data") if params.post_data else {}
-        )
+        extra_data = parse_json_object(params.post_data, "post_data") if params.post_data else {}
     except ValueError as error:
         raise ActionFailure(redact(str(error), api_key)) from error
     try:
@@ -127,18 +121,14 @@ def create_resource(
         data["upload_type"] = "file"
     client = None
     try:
-        client = get_auth_client(
-            asset.username, api_key, asset.verify_server_cert, timeout
-        )
+        client = get_auth_client(asset.username, api_key, asset.verify_server_cert, timeout)
         response = client.post(
             f"{asset.url.rstrip('/')}/api/v1/{resource}/",
             data=data,
             files=upload,
         )
     except httpx.HTTPError as error:
-        raise ActionFailure(
-            f"Error connecting: {redact(str(error), api_key)}"
-        ) from error
+        raise ActionFailure(f"Error connecting: {redact(str(error), api_key)}") from error
     finally:
         if client is not None:
             client.close()
@@ -159,9 +149,7 @@ def create_resource(
         return response_data  # type: ignore[return-value]
     resource_id = response_data.get("id") if isinstance(response_data, dict) else None
     if not resource_id:
-        message = (
-            response_data.get("message", "") if isinstance(response_data, dict) else ""
-        )
+        message = response_data.get("message", "") if isinstance(response_data, dict) else ""
         message = redact(str(message), api_key)
         raise ActionFailure(f"Unable to create resource: {message}")
     soar.set_summary(CreateResourceSummary(resource_id=str(resource_id)))

@@ -29,10 +29,7 @@ def redact_data(value: Any, secret: str) -> Any:
     if isinstance(value, list):
         return [redact_data(item, secret) for item in value]
     if isinstance(value, dict):
-        return {
-            redact(key, secret): redact_data(item, secret)
-            for key, item in value.items()
-        }
+        return {redact(key, secret): redact_data(item, secret) for key, item in value.items()}
     return value
 
 
@@ -47,9 +44,11 @@ def parse_crits_response(
         response = error.response
         content_type = response.headers.get("Content-Type", "")
         if "json" not in content_type:
-            message = "Can't process response from server. Status Code: {} Data from server: {}".format(
-                response.status_code,
-                response.text.replace("{", "{{").replace("}", "}}"),
+            message = (
+                "Can't process response from server. Status Code: {} Data from server: {}".format(
+                    response.status_code,
+                    response.text.replace("{", "{{").replace("}", "}}"),
+                )
             )
             raise ActionFailure(redact(message, api_key)) from error
         try:
@@ -58,11 +57,7 @@ def parse_crits_response(
             raise ActionFailure(
                 f"Unable to parse response as JSON: {redact(str(parse_error), api_key)}"
             ) from parse_error
-        message = (
-            response_data.get("error_message")
-            if isinstance(response_data, dict)
-            else None
-        )
+        message = response_data.get("error_message") if isinstance(response_data, dict) else None
         if not message:
             message = response.text.replace("{", "{{").replace("}", "}}")
         result = ActionResult(
@@ -90,11 +85,7 @@ def parse_crits_response(
             f"Unable to parse response as JSON: {redact(str(error), api_key)}"
         ) from error
     if response.status_code == 205:
-        message = (
-            response_data.get("error_message")
-            if isinstance(response_data, dict)
-            else None
-        )
+        message = response_data.get("error_message") if isinstance(response_data, dict) else None
         if not message:
             message = response.text.replace("{", "{{").replace("}", "}}")
         result = ActionResult(
@@ -125,9 +116,7 @@ def parse_connectivity_response(response: httpx.Response, api_key: str) -> None:
                 ) from error
             if isinstance(response_data, dict):
                 message = str(response_data.get("error_message") or message)
-        raise ActionFailure(
-            f"{redact(message, api_key)}; Test connectivity failed"
-        ) from error
+        raise ActionFailure(f"{redact(message, api_key)}; Test connectivity failed") from error
 
     if "json" not in response.headers.get("Content-Type", ""):
         raise ActionFailure(

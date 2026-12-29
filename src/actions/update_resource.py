@@ -98,9 +98,7 @@ def update_resource(
             json=patch,
         )
     except httpx.HTTPError as error:
-        raise ActionFailure(
-            f"Error connecting: {redact(str(error), api_key)}"
-        ) from error
+        raise ActionFailure(f"Error connecting: {redact(str(error), api_key)}") from error
     finally:
         client.close()
     response_data = parse_crits_response(
@@ -110,9 +108,7 @@ def update_resource(
     )
     if isinstance(response_data, ActionResult):
         return response_data  # type: ignore[return-value]
-    message = (
-        response_data.get("message", "") if isinstance(response_data, dict) else ""
-    )
+    message = response_data.get("message", "") if isinstance(response_data, dict) else ""
     message = redact(str(message), api_key)
     if not str(message).lower().startswith("success"):
         raise ActionFailure(f"Unable to update resource: {message}")

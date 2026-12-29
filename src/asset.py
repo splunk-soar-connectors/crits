@@ -26,9 +26,7 @@ class Asset(BaseAsset):
         required=False,
         category=FieldCategory.CONNECTIVITY,
     )
-    username: str = AssetField(
-        description="Username", category=FieldCategory.CONNECTIVITY
-    )
+    username: str = AssetField(description="Username", category=FieldCategory.CONNECTIVITY)
     api_key: str = AssetField(
         description="API Key", sensitive=True, category=FieldCategory.CONNECTIVITY
     )

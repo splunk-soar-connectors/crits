@@ -60,9 +60,7 @@ class RunQueryParams(Params):
         ],
         cef_types=["crits resource"],
     )
-    query: str | None = Param(
-        description="Query to run", primary=True, cef_types=["crits query"]
-    )
+    query: str | None = Param(description="Query to run", primary=True, cef_types=["crits query"])
     limit: float | None = Param(description="Results per page")
     offset: float | None = Param(description="Paging offset")
     next_page: str | None = Param(description="Next page URI")
@@ -165,9 +163,7 @@ def _set_query_summary(response_data: dict, api_key: str, soar: SOARClient) -> N
     soar.set_message(message)
 
 
-def run_query(
-    params: RunQueryParams, soar: SOARClient, asset: Asset
-) -> list[RunQueryOutput]:
+def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> list[RunQueryOutput]:
     try:
         if params.next_page:
             endpoint = validate_next_page(params.next_page)
@@ -200,16 +196,10 @@ def run_query(
         else:
             response = client.get(
                 request_url,
-                params={
-                    key: value
-                    for key, value in (query or {}).items()
-                    if value is not None
-                },
+                params={key: value for key, value in (query or {}).items() if value is not None},
             )
     except httpx.HTTPError as error:
-        raise ActionFailure(
-            f"Error connecting: {redact(str(error), api_key)}"
-        ) from error
+        raise ActionFailure(f"Error connecting: {redact(str(error), api_key)}") from error
     finally:
         client.close()
     response_data = parse_crits_response(
@@ -231,8 +221,6 @@ def run_query(
     _set_query_summary(response_data, api_key, soar)
     objects = response_data.get("objects") or []
     return [
-        RunQueryOutput.model_validate(
-            item if isinstance(item, dict) else {"value": item}
-        )
+        RunQueryOutput.model_validate(item if isinstance(item, dict) else {"value": item})
         for item in objects
     ]

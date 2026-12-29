@@ -39,19 +39,14 @@ def make_request(params: MakeRequestParams, asset: Asset) -> MakeRequestOutput:
         endpoint = validate_request_endpoint(params.endpoint)
         headers = parse_json_object(params.headers, "headers") if params.headers else {}
         query_parameters = parse_query_parameters(params.query_parameters)
-        timeout = validate_timeout(
-            params.timeout if params.timeout is not None else asset.timeout
-        )
+        timeout = validate_timeout(params.timeout if params.timeout is not None else asset.timeout)
     except ValueError as error:
         raise ActionFailure(redact(str(error), api_key)) from error
 
     if any(
-        not isinstance(key, str) or not isinstance(value, str)
-        for key, value in headers.items()
+        not isinstance(key, str) or not isinstance(value, str) for key, value in headers.items()
     ):
-        raise ActionFailure(
-            "Request headers must be a JSON object with string keys and values"
-        )
+        raise ActionFailure("Request headers must be a JSON object with string keys and values")
 
     request_kwargs: dict[str, Any] = {}
     if params.body is not None:
@@ -61,9 +56,7 @@ def make_request(params: MakeRequestParams, asset: Asset) -> MakeRequestOutput:
             request_kwargs["content"] = params.body
 
     verify_ssl = (
-        params.verify_ssl
-        if "verify_ssl" in params.model_fields_set
-        else asset.verify_server_cert
+        params.verify_ssl if "verify_ssl" in params.model_fields_set else asset.verify_server_cert
     )
     client = get_auth_client(asset.username, api_key, verify_ssl, timeout)
     try:
@@ -79,9 +72,7 @@ def make_request(params: MakeRequestParams, asset: Asset) -> MakeRequestOutput:
         except httpx.HTTPStatusError as error:
             response = error.response
     except httpx.HTTPError as error:
-        raise ActionFailure(
-            f"Error connecting: {redact(str(error), api_key)}"
-        ) from error
+        raise ActionFailure(f"Error connecting: {redact(str(error), api_key)}") from error
     finally:
         client.close()
 

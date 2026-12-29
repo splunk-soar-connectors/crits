@@ -48,9 +48,7 @@ def validate_resource(resource: str) -> str:
 
 def validate_resource_id(resource_id: str) -> str:
     if not re.fullmatch(r"[0-9a-f]{24}", resource_id):
-        raise ValueError(
-            "Resource ID must be a 24-character lowercase hexadecimal value"
-        )
+        raise ValueError("Resource ID must be a 24-character lowercase hexadecimal value")
     return resource_id
 
 
@@ -65,13 +63,9 @@ def validate_integer(
             raise ValueError
         result = int(number)
     except (TypeError, ValueError, OverflowError) as error:
-        raise ValueError(
-            f"Please provide a valid integer value in the {label}"
-        ) from error
+        raise ValueError(f"Please provide a valid integer value in the {label}") from error
     if result < 0:
-        raise ValueError(
-            f"Please provide a valid non-negative integer value in the {label}"
-        )
+        raise ValueError(f"Please provide a valid non-negative integer value in the {label}")
     if result == 0 and not allow_zero:
         raise ValueError(f"Please provide a non-zero positive integer in the {label}")
     return result
@@ -94,9 +88,7 @@ def validate_next_page(next_page: str) -> str:
     query = urllib.parse.urlencode(
         [
             (key, value)
-            for key, value in urllib.parse.parse_qsl(
-                parsed.query, keep_blank_values=True
-            )
+            for key, value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
             if key not in {"username", "api_key"}
         ],
         doseq=True,

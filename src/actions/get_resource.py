@@ -30,9 +30,7 @@ from .crits_client_utils import parse_crits_response, redact
 
 
 class GetResourceParams(Params):
-    id: str = Param(
-        description="Resource ID to get", primary=True, cef_types=["crits resource id"]
-    )
+    id: str = Param(description="Resource ID to get", primary=True, cef_types=["crits resource id"])
     resource: str = Param(
         description="Resource to get",
         primary=True,
@@ -157,13 +155,9 @@ def get_resource(
     api_key = asset.api_key
     client = get_auth_client(asset.username, api_key, asset.verify_server_cert, timeout)
     try:
-        response = client.get(
-            f"{asset.url.rstrip('/')}/api/v1/{resource}/{resource_id}/"
-        )
+        response = client.get(f"{asset.url.rstrip('/')}/api/v1/{resource}/{resource_id}/")
     except httpx.HTTPError as error:
-        raise ActionFailure(
-            f"Error connecting: {redact(str(error), api_key)}"
-        ) from error
+        raise ActionFailure(f"Error connecting: {redact(str(error), api_key)}") from error
     finally:
         client.close()
     response_data = parse_crits_response(
