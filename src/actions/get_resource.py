@@ -17,8 +17,8 @@ from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import (
     ActionOutput,
     ActionResult,
-    PermissiveActionOutput,
     OutputField,
+    PermissiveActionOutput,
 )
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param, Params

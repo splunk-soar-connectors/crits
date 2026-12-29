@@ -25,8 +25,8 @@ from soar_sdk.action_results import (
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param, Params
 
-from ..auth import get_auth_client
 from ..asset import Asset
+from ..auth import get_auth_client
 from ..validators import parse_json_object, validate_resource, validate_timeout
 from .crits_client_utils import parse_crits_response, redact
 

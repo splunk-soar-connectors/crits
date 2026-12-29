@@ -14,7 +14,6 @@
 
 from soar_sdk.app import App
 
-from .make_request import make_request
 from .create_resource import (
     CreateResourceOutput,
     CreateResourceParams,
@@ -27,6 +26,7 @@ from .get_resource import (
     GetResourceSummary,
     get_resource,
 )
+from .make_request import make_request
 from .run_query import RunQueryOutput, RunQueryParams, RunQuerySummary, run_query
 from .update_resource import (
     UpdateResourceOutput,

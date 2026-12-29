@@ -17,7 +17,6 @@ import re
 import urllib.parse
 from typing import Any
 
-
 ALLOWED_RESOURCES = frozenset(
     {
         "actors",

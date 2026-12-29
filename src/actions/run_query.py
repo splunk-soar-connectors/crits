@@ -14,15 +14,15 @@
 
 import httpx
 from pydantic import model_validator
+from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import (
     ActionOutput,
     ActionResult,
     OutputField,
     PermissiveActionOutput,
 )
-from soar_sdk.params import Param, Params
-from soar_sdk.abstract import SOARClient
 from soar_sdk.exceptions import ActionFailure
+from soar_sdk.params import Param, Params
 
 from ..asset import Asset
 from ..auth import get_auth_client
